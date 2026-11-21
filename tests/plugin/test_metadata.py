@@ -303,8 +303,10 @@ def test_pack_rejects_required_requirements_excluded_by_ignore(tmp_path):
 	(input_dir / 'deps').mkdir()
 	(input_dir / 'deps' / 'runtime.txt').write_text('example-package>=1\n', encoding='utf8')
 
-	packed = pack(tmp_path, input_dir, ignore_patterns=['deps/runtime.txt'])
-	assert not packed.exists()
+	with pytest.raises(SystemExit) as exc_info:
+		pack(tmp_path, input_dir, ignore_patterns=['deps/runtime.txt'])
+	assert exc_info.value.code == 1
+	assert not any((tmp_path / 'output').glob('*.mcdr'))
 
 
 def test_pack_allows_automatic_requirements_excluded_by_ignore(tmp_path):
@@ -330,8 +332,10 @@ def test_pack_requirements_file_auto_disabled_and_required(tmp_path):
 		assert plugin_constant.PLUGIN_REQUIREMENTS_FILE not in zip_file.namelist()
 
 	required_dir = make_pack_source(tmp_path / 'required', plugin_constant.PLUGIN_REQUIREMENTS_FILE)
-	required_packed = pack(tmp_path / 'required', required_dir)
-	assert not required_packed.exists()
+	with pytest.raises(SystemExit) as exc_info:
+		pack(tmp_path / 'required', required_dir)
+	assert exc_info.value.code == 1
+	assert not any((tmp_path / 'required' / 'output').glob('*.mcdr'))
 
 
 def make_packed_plugin_file(path: Path, requirements_marker=..., requirements_content=None):
@@ -381,4 +385,6 @@ def test_pipi_requirements_file_auto_disabled_and_required(tmp_path, monkeypatch
 
 	required = tmp_path / 'required.mcdr'
 	make_packed_plugin_file(required, plugin_constant.PLUGIN_REQUIREMENTS_FILE)
-	assert cmd_pim.cmd_pipi([str(required)], quiet=True) == 1
+	with pytest.raises(SystemExit) as exc_info:
+		cmd_pim.cmd_pipi([str(required)], quiet=True)
+	assert exc_info.value.code == 1
