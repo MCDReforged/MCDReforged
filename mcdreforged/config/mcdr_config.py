@@ -68,7 +68,7 @@ class MCDReforgedConfig(BaseModel):
 
 	# --------- Plugin Configuration ---------
 	plugin_directories: List[str] = Field(default_factory=lambda: ['plugins'])
-	catalogue_meta_cache_ttl: int = 20 * 60  # 20min
+	catalogue_meta_cache_ttl: float = 20 * 60.0  # 20min
 	catalogue_meta_fetch_timeout: float = 15
 	catalogue_meta_url: Optional[str] = None
 	plugin_download_url: Optional[str] = None
@@ -87,7 +87,7 @@ class MCDReforgedConfig(BaseModel):
 	disable_console_color: bool = False
 	custom_handlers: Optional[List[Union[str, CustomHandlerEntry]]] = None
 	custom_info_reactors: Optional[List[str]] = None
-	watchdog_threshold: int = 10
+	watchdog_threshold: float = 10.0
 	handler_detection: bool = True
 
 	# --------- Debug Configuration ---------
