@@ -69,7 +69,8 @@ def cmd_browse(replier: Replier, keyword: str):
 
 def cmd_download(replier: Replier, plugin_reqs: List[str], output_dir: str):
 	meta = __fetch_meta(replier)
-	PluginCatalogueAccess.download_plugin(meta=meta, replier=replier, plugin_ids=plugin_reqs, target_dir=output_dir)
+	if not PluginCatalogueAccess.download_plugin(meta=meta, replier=replier, plugin_ids=plugin_reqs, target_dir=output_dir):
+		sys.exit(1)
 
 
 def cmd_pipi(plugin_paths: List[str], extra_args: Optional[str] = None, *, quiet: bool = False):
@@ -98,7 +99,7 @@ def cmd_pipi(plugin_paths: List[str], extra_args: Optional[str] = None, *, quiet
 					if requirements_file.mode is RequirementsFileSpec.Mode.AUTO:
 						continue
 					writeln('Plugin {!r} does not contain required requirements file {!r}'.format(plugin_path, req_file_name))
-					return 1
+					sys.exit(1)
 				for line in requirements_content.splitlines():
 					line = line.split(b'#', 1)[0].lstrip()
 					if len(line) == 0:
@@ -113,7 +114,7 @@ def cmd_pipi(plugin_paths: List[str], extra_args: Optional[str] = None, *, quiet
 							requirement_lines.append(line)
 		except Exception as e:
 			writeln('Failed to read plugin from {!r}: {}'.format(plugin_path, e))
-			return 2
+			sys.exit(2)
 
 	writeln('Installing requirements from {}'.format(', '.join(plugin_paths)))
 	subprocess.call([sys.executable, '-m', 'pip', '-V'])
@@ -136,6 +137,7 @@ def cmd_pipi(plugin_paths: List[str], extra_args: Optional[str] = None, *, quiet
 			writeln('Pip install succeeded')
 		else:
 			writeln('Pip process failed with return code {}'.format(ret))
+			sys.exit(ret)
 	finally:
 		if temp_file is not None:
 			try:
