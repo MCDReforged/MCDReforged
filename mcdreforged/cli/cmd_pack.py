@@ -1,5 +1,6 @@
 import os
 import stat
+import sys
 import zipapp
 from pathlib import Path
 from typing import Optional, Any, Callable, List, Tuple, Protocol
@@ -54,20 +55,20 @@ def make_packed_plugin(args: PackArgs, *, quiet: bool = False):
 
 	if not input_dir.is_dir():
 		writeln('Invalid input directory {}'.format(input_dir))
-		return
+		sys.exit(1)
 	output_dir.mkdir(exist_ok=True)
 
 	meta_file_path: Path = input_dir / plugin_constant.PLUGIN_META_FILE
 	if not meta_file_path.is_file():
 		writeln('Plugin metadata file {} not found'.format(meta_file_path))
-		return
+		sys.exit(1)
 	try:
 		with open(meta_file_path, encoding='utf8') as meta_file:
 			meta_model = PluginMetadataJsonModel.model_validate_json(meta_file.read(), strict=True)
 		meta = Metadata.create(meta_model)
 	except Exception as e:
 		writeln('Fail to load plugin metadata from {}: {}'.format(meta_file_path, e))
-		return
+		sys.exit(1)
 	writeln('Plugin ID: {}'.format(meta.id))
 	writeln('Plugin version: {}'.format(meta.version))
 	if meta_model.schema_version > plugin_constant.PLUGIN_METADATA_SCHEMA_VERSION:
@@ -83,11 +84,11 @@ def make_packed_plugin(args: PackArgs, *, quiet: bool = False):
 		if req_file_path.is_file():
 			if requirements_file.mode is RequirementsFileSpec.Mode.REQUIRED and ignore_filter.match_file(requirements_path):
 				writeln('Required requirements file {!r} is excluded by pack ignore rules'.format(requirements_path))
-				return
+				sys.exit(1)
 			requirements_to_pack = req_file_path, requirements_path
 		elif requirements_file.mode is RequirementsFileSpec.Mode.REQUIRED:
 			writeln('Requirements file {} not found'.format(req_file_path))
-			return
+			sys.exit(1)
 	if file_name is None:
 		file_name = meta.archive_name
 	if file_name is None:
