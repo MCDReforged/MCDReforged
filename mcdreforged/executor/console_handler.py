@@ -389,4 +389,7 @@ class PromptToolkitWrapper:
 		else:
 			# Cannot just use input()
 			# See #47
-			return [sys.stdin.readline().rstrip('\r\n')]
+			line = sys.stdin.readline()
+			if line == '':
+				raise EOFError()
+			return [line.rstrip('\r\n')]
