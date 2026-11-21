@@ -79,7 +79,7 @@ def cli_main():
 	elif args.command == 'pim':
 		cmd_pim.entry(parser_pim, args)
 	elif args.command == 'reformat-config':
-		reformat_config(args.input, args.output)
+		reformat_config(args.input, args.output, quiet=args.quiet)
 	elif args.command == 'start':
 		run_mcdr(MCDReforgedServerArgs(
 			auto_init=args.auto_init,
