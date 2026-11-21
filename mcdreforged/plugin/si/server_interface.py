@@ -273,7 +273,7 @@ class ServerInterface:
 		"""
 		Kill the entire server process group. A hard shutting down
 
-		MCDR will keep running unless :meth:`exit` is invoked
+		MCDR may exit afterwards, see :meth:`set_exit_after_stop_flag`
 
 		:return: If the operation succeed.
 			The operation fails if the server is already stopped

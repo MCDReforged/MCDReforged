@@ -4,7 +4,12 @@ Configuration
 
 The configuration file of MCDR is ``config.yml``. It's located and should be located in the working directory of MCDR
 
-At startup, MCDR will try to load the configuration file. If the configuration file is not present, MCDR will generate a default config file and exit. Otherwise, MCDR will load the config file and compare its content with the default configuration file. If your configuration file has any missing options, MCDR will add default values to the end of your configuration file
+At startup, MCDR will try to load the configuration file
+
+* If the configuration file is not present, MCDR will exit, or generate a default one if started with :ref:`-\\\\-auto-init <cli/start:--auto-init>`
+* If the configuration file is present, MCDR will load it and compare its content with the default configuration file
+
+If your configuration file has any missing options, MCDR will add default values to the end of your configuration file
 
 The configuration file use `YAML <https://en.wikipedia.org/wiki/YAML>`__ format
 

@@ -66,9 +66,9 @@ Example usages:
 
 .. code-block:: bash
 
-    mcdreforged pipi MyPlugin.mcdr
-    mcdreforged pipi MyPlugin.mcdr /path/to/AnotherPlugin.pyz
-    mcdreforged pipi MyPlugin.mcdr --args "-i https://pypi.tuna.tsinghua.edu.cn/simple"
+    mcdreforged pim pipi MyPlugin.mcdr
+    mcdreforged pim pipi MyPlugin.mcdr /path/to/AnotherPlugin.pyz
+    mcdreforged pim pipi MyPlugin.mcdr --args "-i https://pypi.tuna.tsinghua.edu.cn/simple"
 
 plugin_paths
 ~~~~~~~~~~~~

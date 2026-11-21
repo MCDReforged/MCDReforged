@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MCDReforged \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-04 21:21+0800\n"
+"POT-Creation-Date: 2026-11-21 19:17+0800\n"
 "PO-Revision-Date: 2025-05-28 20:50+0800\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -372,8 +372,8 @@ msgid "Kill the entire server process group. A hard shutting down"
 msgstr "杀死整个服务端进程组，即硬停止服务端"
 
 #: mcdreforged.plugin.si.server_interface.ServerInterface.kill:3 of
-msgid "MCDR will keep running unless :meth:`exit` is invoked"
-msgstr "MCDR 会继续运行，除非 :meth:`exit` 被调用"
+msgid "MCDR may exit afterwards, see :meth:`set_exit_after_stop_flag`"
+msgstr "MCDR 可能随之退出，详见 :meth:`set_exit_after_stop_flag`"
 
 #: mcdreforged.plugin.si.server_interface.ServerInterface.wait_until_stop:1 of
 msgid "Wait until the server is stopped"

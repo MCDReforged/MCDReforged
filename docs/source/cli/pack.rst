@@ -87,7 +87,7 @@ ignore patterns
 
     It overwrites values from :ref:`-\\\\-ignore-file <cli/pack:ignore file>`. It will filter nothing if the value is empty, or the file doesn't exist or not readable
 
-    Notes: The root directory when calculating related path is the current working directory, not the :ref:`cli/pack:input` directory
+    Notes: The root directory when calculating relative paths is the :ref:`cli/pack:input` directory, not the current working directory
 
     Default: empty list
 
@@ -106,7 +106,7 @@ ignore file
 
     The path to a utf8-encoded gitignore-like file. It's content will be used as the :ref:`-\\\\-ignore-patterns <cli/pack:ignore patterns>` parameter.
 
-    Default: ``".gitignore"``, which means that it will automatically read the .gitignore file in the current working directory
+    Default: ``".gitignore"``, which means that it will automatically read the .gitignore file in the :ref:`cli/pack:input` directory
 
     Here's a table of the eventually behavior for ``--ignore-patterns`` and ``--ignore-file``:
 

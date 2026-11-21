@@ -389,7 +389,7 @@ See :doc:`here </preference>` for more information about MCDR preference
 
 Examples:
 
-* ``!!MCDR pref set language zh_cn``: Set the value of preference ``language`` to ``zh_cn``
+* ``!!MCDR pref language set zh_cn``: Set the value of preference ``language`` to ``zh_cn``
 
 Check update
 ------------

@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version:  mcdreforged\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-03 21:04+0800\n"
+"POT-Creation-Date: 2026-11-21 19:10+0800\n"
 "PO-Revision-Date: 2021-01-23 13:20+0800\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh_CN\n"
@@ -25,100 +25,113 @@ msgid ""
 msgstr "MCDR 的配置文件是 ``config.yml``。它位于，也应位于 MCDR 的工作目录中"
 
 #: ../configuration.rst:7
-msgid ""
-"At startup, MCDR will try to load the configuration file. If the "
-"configuration file is not present, MCDR will generate a default config "
-"file and exit. Otherwise, MCDR will load the config file and compare its "
-"content with the default configuration file. If your configuration file "
-"has any missing options, MCDR will add default values to the end of your "
-"configuration file"
-msgstr "在启动时，MCDR 将尝试加载配置文件，并将缺失的选项（如果有）添加到你的配置文件末尾。如果配置文件不存在，MCDR 则将生成默认配置文件并退出"
+msgid "At startup, MCDR will try to load the configuration file"
+msgstr "在启动时，MCDR 将尝试加载配置文件"
 
 #: ../configuration.rst:9
+msgid ""
+"If the configuration file is not present, MCDR will exit, or generate a "
+"default one if started with :ref:`-\\\\\\\\-auto-init <cli/start:--auto-"
+"init>`"
+msgstr "如果配置文件不存在，MCDR 将退出；若以 :ref:`-\\\\\\\\-auto-init <cli/start:--auto-init>` 启动，则会生成默认配置文件"
+
+#: ../configuration.rst:10
+msgid ""
+"If the configuration file is present, MCDR will load it and compare its "
+"content with the default configuration file"
+msgstr "如果配置文件存在，MCDR 将加载它，并与默认配置文件进行比较"
+
+#: ../configuration.rst:12
+msgid ""
+"If your configuration file has any missing options, MCDR will add default"
+" values to the end of your configuration file"
+msgstr "如果你的配置文件缺失了某些选项，MCDR 将把默认值添加到配置文件末尾"
+
+#: ../configuration.rst:14
 msgid ""
 "The configuration file use `YAML <https://en.wikipedia.org/wiki/YAML>`__ "
 "format"
 msgstr "配置文件使用 `YAML <https://zh.wikipedia.org/wiki/YAML>`__ 格式"
 
-#: ../configuration.rst:11
+#: ../configuration.rst:16
 msgid ""
 "You can use command ``!!MCDR reload config`` or its short form ``!!MCDR r"
 " cfg`` to reload the config file when MCDR is running"
 msgstr "当 MCDR 运行时，你可以使用 ``!!MCDR reload config`` 命令（或其缩写 ``!!MCDR r cfg``）来重载配置文件"
 
-#: ../configuration.rst:15
+#: ../configuration.rst:20
 msgid ":ref:`command/mcdr:Hot reloads` command, for more detail about hot reloads"
 msgstr ":ref:`command/mcdr:Hot reloads` 命令章节中更多与热重载相关的命令"
 
-#: ../configuration.rst:18
+#: ../configuration.rst:23
 msgid "Basic Configuration"
 msgstr "基础配置"
 
-#: ../configuration.rst:20
+#: ../configuration.rst:25
 msgid "Basic configs of MCDR"
 msgstr "MCDR 的基础配置"
 
-#: ../configuration.rst:23
+#: ../configuration.rst:28
 msgid "language"
 msgstr "language"
 
-#: ../configuration.rst:25
+#: ../configuration.rst:30
 msgid "The language that MCDR will use to display information"
 msgstr "MCDR 用于输出信息的语言"
 
-#: ../configuration.rst:28 ../configuration.rst:43 ../configuration.rst:182
-#: ../configuration.rst:381 ../configuration.rst:399
+#: ../configuration.rst:33 ../configuration.rst:48 ../configuration.rst:187
+#: ../configuration.rst:386 ../configuration.rst:404
 msgid "Option type: :external:class:`str`"
 msgstr "选项类型：:external:class:`str`"
 
-#: ../configuration.rst:29
+#: ../configuration.rst:34
 msgid "Default value: ``en_us``"
 msgstr "默认值：``en_us``"
 
-#: ../configuration.rst:30
+#: ../configuration.rst:35
 msgid "Available options: ``en_us``, ``zh_cn``, ``zh_tw``"
 msgstr "可用选项：``en_us``，``zh_cn``，``zh_tw``"
 
-#: ../configuration.rst:33
+#: ../configuration.rst:38
 msgid "Server configuration"
 msgstr "服务端配置"
 
-#: ../configuration.rst:35
+#: ../configuration.rst:40
 msgid "Configs for the server that MCDR starts and controls"
 msgstr "与那个 MCDR 启动并控制的服务端相关的配置"
 
-#: ../configuration.rst:38
+#: ../configuration.rst:43
 msgid "working_directory"
 msgstr "working_directory"
 
-#: ../configuration.rst:40
+#: ../configuration.rst:45
 msgid ""
 "The working directory of the server. You should probably put all the "
 "files related to the server int this directory"
 msgstr "服务端的工作目录。你应该将所有与服务端相关的文件放入此目录"
 
-#: ../configuration.rst:44
+#: ../configuration.rst:49
 msgid "Default value: ``server``"
 msgstr "默认值：``server``"
 
-#: ../configuration.rst:47
+#: ../configuration.rst:52
 msgid "start_command"
 msgstr "start_command"
 
-#: ../configuration.rst:49
+#: ../configuration.rst:54
 msgid ""
 "The console command to launch the server. It can be a string or a list of"
 " string"
 msgstr "启动服务端的控制台命令。它可以是一个字符串，或一个字符串列表"
 
-#: ../configuration.rst:51
+#: ../configuration.rst:56
 msgid ""
 "(shell mode) If it's a string, the command will be executed as a shell "
 "command in a shell environment. It's the suggested way to use due to its "
 "simpleness"
 msgstr "（shell 模式）如果值为一个字符串，则命令将被视为一个 shell 命令，在 shell 环境中执行。推荐使用，因为它易于使用"
 
-#: ../configuration.rst:58
+#: ../configuration.rst:63
 msgid ""
 "(exec mode) If it's a list of strings, the command will be executed "
 "directly using exec. It's useful when you want the server process "
@@ -128,13 +141,13 @@ msgstr ""
 "（exec 模式）如果值是一个字符串列表，则给定命令将被直接 exec 执行。该模式可让服务端进程直接被 MCDR 接管（MCDR - "
 "server），而非通过一个 shell 进程间接地接管（MCDR - shell - server）"
 
-#: ../configuration.rst:80
+#: ../configuration.rst:85
 msgid ""
 "The *args* argument of the constructor of class "
 ":external:class:`subprocess.Popen`"
 msgstr "类 :external:class:`subprocess.Popen` 构造函数中的 *args* 参数"
 
-#: ../configuration.rst:82
+#: ../configuration.rst:87
 msgid ""
 "If you want to launch a Minecraft server, here are some useful examples. "
 "Both of them use a single string as the value, which mean the server will"
@@ -143,7 +156,7 @@ msgstr ""
 "如果你想要启动一个 Minecraft 服务端，下面是一些有用的例子。这些例子都用了单个字符串作为该选项的值，这将意味着将使用 shell "
 "模式来启动服务端"
 
-#: ../configuration.rst:89
+#: ../configuration.rst:94
 msgid ""
 "If you have already written a startup script in the :ref:`working "
 "directory <configuration:working_directory>`, you can:"
@@ -151,13 +164,13 @@ msgstr ""
 "如果 :ref:`working directory <configuration:working_directory>` "
 "中已存在启动脚本，你可以："
 
-#: ../configuration.rst:103
+#: ../configuration.rst:108
 msgid ""
 "If there are some special character (e.g. ``\"`` and ``\\``) that yaml "
 "doesn't like in the command, you can either:"
 msgstr "如果命令中存在一些 YAML 不喜欢的字符（如 ``\"``、``\\``），你可以从以下解决方案中任选一个："
 
-#: ../configuration.rst:135
+#: ../configuration.rst:140
 msgid ""
 "For Minecraft servers, you might want to add some JVM properties like "
 "``-Dfile.encoding=UTF-8`` before the ``-jar`` argument to ensure a UTF-8 "
@@ -166,7 +179,7 @@ msgstr ""
 "对于 Minecraft 服务端，你可能希望在 ``-jar`` 参数前面加一个诸如 ``-Dfile.encoding=UTF-8`` 的 "
 "JVM 属性，以确保服务端运行在一个 UTF-8 的环境中"
 
-#: ../configuration.rst:137
+#: ../configuration.rst:142
 msgid ""
 "See :ref:`configuration:encoding, decoding` section for more information "
 "of UTF-8 charset for Minecraft servers"
@@ -174,19 +187,19 @@ msgstr ""
 "见 :ref:`configuration:encoding, decoding` 小节以了解更多 Minecraft 服务端中与 UTF-8 "
 "编码相关的信息"
 
-#: ../configuration.rst:139
+#: ../configuration.rst:144
 msgid "Option type: :external:class:`str` or ``List[str]``"
 msgstr "选项类型：:external:class:`str` 或 ``List[str]``"
 
-#: ../configuration.rst:140
+#: ../configuration.rst:145
 msgid "Default value: ``echo Hello world from MCDReforged``"
 msgstr "默认值：``echo Hello world from MCDReforged``"
 
-#: ../configuration.rst:143
+#: ../configuration.rst:148
 msgid "handler"
 msgstr "handler"
 
-#: ../configuration.rst:145
+#: ../configuration.rst:150
 msgid ""
 "Different Minecraft server has different kind of output, and event "
 "different kind of command. Server handlers are the modules to handle "
@@ -194,51 +207,51 @@ msgid ""
 "server"
 msgstr "不同服务端有着截然不同的输出和命令。服务端处理器是用于在各种服务端之间进行处理的模块，也是 MCDR 控制服务端的接入点"
 
-#: ../configuration.rst:147
+#: ../configuration.rst:152
 msgid ""
 "Handler determines the specific way to parse the standard output text of "
 "the server, and uses the correct command for server control"
 msgstr "处理器确定解析服务端标准输出文本的特定方法，并使用正确的命令控制服务端"
 
-#: ../configuration.rst:149
+#: ../configuration.rst:154
 msgid ""
 "Here is a table of current built-in handlers and their suitable server "
 "types"
 msgstr "内置的处理器及其适用的服务端如下表所示："
 
-#: ../configuration.rst:154
+#: ../configuration.rst:159
 msgid "Handler"
 msgstr "处理器"
 
-#: ../configuration.rst:155
+#: ../configuration.rst:160
 msgid "Compatible server types"
 msgstr "兼容的服务端类型"
 
-#: ../configuration.rst:156
+#: ../configuration.rst:161
 msgid "vanilla_handler"
 msgstr "vanilla_handler"
 
-#: ../configuration.rst:157
+#: ../configuration.rst:162
 msgid ""
 "For Vanilla / Carpet / Fabric server. Use this if your server is vanilla "
 "enough"
 msgstr "用于 原版 / Carpet / Fabric 服务端。只要服务端足够原版就行"
 
-#: ../configuration.rst:158
+#: ../configuration.rst:163
 msgid "beta18_handler"
 msgstr "beta18_handler"
 
-#: ../configuration.rst:159
+#: ../configuration.rst:164
 msgid ""
 "For Vanilla server in legacy versions, e.g. < 1.7, or even beta1.8. "
 "Tested in 1.6.4 and beta1.8.1."
 msgstr "用于低版本的原版服务端，如 MC < 1.7 的低版本，甚至到 beta1.8 版本。只在 1.6.4 和 beta 1.8.1 版本中进行了测试"
 
-#: ../configuration.rst:160
+#: ../configuration.rst:165
 msgid "bukkit_handler"
 msgstr "bukkit_handler"
 
-#: ../configuration.rst:161
+#: ../configuration.rst:166
 msgid ""
 "For Bukkit / Spigot server with Minecraft version below 1.14, and Paper /"
 " `Mohistmc <https://mohistmc.com>`__ server in all version."
@@ -246,45 +259,45 @@ msgstr ""
 "用于 1.14 版本以下的 Bukkit / Spigot 服务端，以及所有版本的 Paper / `Mohistmc "
 "<https://mohistmc.com>`__ 服务端"
 
-#: ../configuration.rst:162
+#: ../configuration.rst:167
 msgid "bukkit14_handler"
 msgstr "bukkit14_handler"
 
-#: ../configuration.rst:163
+#: ../configuration.rst:168
 msgid "For Bukkit / Spigot server with Minecraft version 1.14 and above"
 msgstr "用于 1.14 或以上版本的 Bukkit / Spigot 服务端"
 
-#: ../configuration.rst:164
+#: ../configuration.rst:169
 msgid "forge_handler"
 msgstr "forge_handler"
 
-#: ../configuration.rst:165
+#: ../configuration.rst:170
 msgid "For Forge server"
 msgstr "用于 Forge 服务端"
 
-#: ../configuration.rst:166
+#: ../configuration.rst:171
 msgid "cat_server_handler"
 msgstr "cat_server_handler"
 
-#: ../configuration.rst:167
+#: ../configuration.rst:172
 msgid "For `CatServer <https://github.com/Luohuayu/CatServer>`__ server"
 msgstr "适用于 `CatServer <https://github.com/Luohuayu/CatServer>`__ 服务端"
 
-#: ../configuration.rst:168
+#: ../configuration.rst:173
 msgid "arclight_handler"
 msgstr "arclight_handler"
 
-#: ../configuration.rst:169
+#: ../configuration.rst:174
 msgid ""
 "For `Arclight <https://github.com/IzzelAliz/Arclight>`__ server. Tested "
 "with `arclight-forge-1.20.1-1.0.1.jar`"
 msgstr "适用于 `Arclight <https://github.com/IzzelAliz/Arclight>`__ 服务端"
 
-#: ../configuration.rst:170
+#: ../configuration.rst:175
 msgid "bungeecord_handler"
 msgstr "bungeecord_handler"
 
-#: ../configuration.rst:171
+#: ../configuration.rst:176
 msgid ""
 "For Bungeecord. Please add ``-Djline.terminal=jline.UnsupportedTerminal``"
 " before ``-jar`` in the start command for MCDR support. From `here "
@@ -294,34 +307,34 @@ msgstr ""
 "``-Djline.terminal=jline.UnsupportedTerminal`` 参数以支持 MCDR。详见 `此处 "
 "<https://www.spigotmc.org/wiki/start-up-parameters/>`__ "
 
-#: ../configuration.rst:172
+#: ../configuration.rst:177
 msgid "waterfall_handler"
 msgstr "waterfall_handler"
 
-#: ../configuration.rst:173
+#: ../configuration.rst:178
 msgid "For Waterfall server"
 msgstr "用于 WaterFall 服务端"
 
-#: ../configuration.rst:174
+#: ../configuration.rst:179
 msgid "velocity_handler"
 msgstr "velocity_handler"
 
-#: ../configuration.rst:175
+#: ../configuration.rst:180
 msgid "For Velocity server"
 msgstr "用于 Velocity 服务端"
 
-#: ../configuration.rst:176
+#: ../configuration.rst:181
 msgid "basic_handler"
 msgstr "basic_handler"
 
-#: ../configuration.rst:177
+#: ../configuration.rst:182
 msgid ""
 "The handler that parse nothing and return the raw text from the server. "
 "Don't use this unless you want to use MCDR to lanuch non Minecraft "
 "related servers."
 msgstr "不进行任何分析并返回原始文本的处理器。除非你想使用 MCDR 启动非 Minecraft 相关的服务端，否则无需使用"
 
-#: ../configuration.rst:179
+#: ../configuration.rst:184
 msgid ""
 "Besides the built-in handlers, you can also use the handlers defined in "
 "the :ref:`configuration:custom_handlers` option, or :doc:`customize your "
@@ -332,28 +345,28 @@ msgstr ""
 ":doc:`自定义你自己的处理器 </customize/handler>`。对于非 Minecraft "
 "相关的服务端，也可以用自定义处理器来解析它的输出、正常关闭它"
 
-#: ../configuration.rst:183
+#: ../configuration.rst:188
 msgid "Default value: ``vanilla_handler``"
 msgstr "默认值：``vanilla_handler``"
 
-#: ../configuration.rst:186
+#: ../configuration.rst:191
 msgid "encoding, decoding"
 msgstr "encoding, decoding"
 
-#: ../configuration.rst:188
+#: ../configuration.rst:193
 msgid ""
 "The codec format to encode messages to stdin / decode messages from "
 "stdout of the server"
 msgstr "用于编码消息至服务端标准输入 / 从服务端标准输出解码消息时，所用的编码 / 解码格式"
 
-#: ../configuration.rst:190
+#: ../configuration.rst:195
 msgid ""
 "Leave it blank for MCDR to use the system encoding. If it doesn't work "
 "(e.g. random characters appear in the console), you need to manually set "
 "them to the correct encoding / decoding methods used by the server"
 msgstr "留空以让 MCDR 使用系统编码。如果它不起作用（例如控制台中出现了乱码），你需要根据服务端的编解码方式手动配置这两个选项"
 
-#: ../configuration.rst:193
+#: ../configuration.rst:198
 msgid ""
 "For vanilla Minecraft servers, if you are on an operating system that "
 "doesn't using UTF-8 as the default charset, it's highly suggested to "
@@ -363,40 +376,40 @@ msgstr ""
 "对于原版 Minecraft 服务端，如果你的操作系统默认的字符集并非 UTF-8，强烈建议确保所有的编码 / 解码都使用 UTF-8 "
 "字符集，原因如下："
 
-#: ../configuration.rst:196
+#: ../configuration.rst:201
 msgid "Python 3 uses UTF-8 to store strings"
 msgstr "Python 3 使用 UTF-8 存储字符串"
 
-#: ../configuration.rst:197
+#: ../configuration.rst:202
 msgid "Vanilla Minecraft servers always use UTF-8 for reading stdin"
 msgstr "原版 Minecraft 服务端始终使用 UTF-8 读取 stdin"
 
-#: ../configuration.rst:198
+#: ../configuration.rst:203
 msgid ""
 "Vanilla Minecraft servers use the default charset of the operating system"
 " for writing stdout / stderr / log files"
 msgstr "原版 Minecraft 服务端使用操作系统的默认字符集写入 stdout / stderr / 日志文件"
 
-#: ../configuration.rst:199
+#: ../configuration.rst:204
 msgid ""
 "The default charset of your operating system might not be UTF-8. For "
 "example, Windows may use GBK as the default charset for Chinese users"
 msgstr "你的操作系统使用的字符集可能不是 UTF-8，比如中文 Windows 可能使用 GBK 作为默认字符集"
 
-#: ../configuration.rst:201
+#: ../configuration.rst:206
 msgid ""
 "Non-UTF-8 charset tends to cause annoying codec problems during encoding "
 "/ decoding, resulting in MCDR being unable to communicate normally with "
 "the server"
 msgstr "非 UTF-8 字符集在编解码过程中可能会引起烦人的编解码问题，导致 MCDR 无法与服务端正常通信"
 
-#: ../configuration.rst:217
+#: ../configuration.rst:222
 msgid ""
 "To make everything related to the server use UTF-8, you can follow the "
 "steps below:"
 msgstr "为了让与服务端相关的一切编解码都用上 UTF-8，你可以参照如下方法："
 
-#: ../configuration.rst:219
+#: ../configuration.rst:224
 msgid ""
 "Ask MCDR to use UTF-8 to communicate with the Minecraft server, i.e. set "
 "both ``encoding`` and ``decoding`` in the MCDR configuration to ``utf8``"
@@ -404,14 +417,14 @@ msgstr ""
 "让 MCDR 使用 UTF-8 与 Minecraft 服务端通信，即在 MCDR 配置中将 ``encoding`` 和 "
 "``decoding`` 设置为 utf8"
 
-#: ../configuration.rst:227
+#: ../configuration.rst:232
 msgid ""
 "Make sure the JVM that launches Minecraft also uses UTF-8 as the default "
 "charset. To achieve that, you can apply the following JVM properties for "
 "the Minecraft process"
 msgstr "确保启动 Minecraft 的 JVM 也使用 UTF-8 作为默认字符集。你可以通过以下任一操作来实现："
 
-#: ../configuration.rst:236
+#: ../configuration.rst:241
 msgid ""
 "If you are using a Long-Term-Support Java version (e.g. 8, 11, 17, 21), "
 "you can always use this as a universal Java UTF-8 solution no matter what"
@@ -421,11 +434,11 @@ msgstr ""
 "如果你在使用 Java 的长期支持（LTS）版本，如 8/11/17/21，那么你总是可以将此作为一个万能的 Java UTF-8 "
 "解决方案。未被识别的系统属性 ``stdout.encoding`` 和 ``stderr.encoding`` 是无害的"
 
-#: ../configuration.rst:239
+#: ../configuration.rst:244
 msgid "See also: The \"Explanation of the above JVM properties\" section below"
 msgstr "另见：下文“上述 JVM 参数的解释”小节"
 
-#: ../configuration.rst:247
+#: ../configuration.rst:252
 msgid ""
 "Notes that ``-Dsun.stdout.encoding`` and ``-Dsun.stderr.encoding`` are "
 "unspecified API. See also: `JEP 400 <https://openjdk.org/jeps/400>`__"
@@ -433,30 +446,30 @@ msgstr ""
 "注意，``-Dsun.stdout.encoding`` 和 ``-Dsun.stderr.encoding`` 是非标准的 "
 "API。另见：`JEP 400 <https://openjdk.org/jeps/400>`__"
 
-#: ../configuration.rst:256
+#: ../configuration.rst:261
 msgid "To apply the JVM properties, you can:"
 msgstr "要使上面的那些 JVM 系统属性生效，你可以："
 
-#: ../configuration.rst:258
+#: ../configuration.rst:263
 msgid ""
 "(Recommend) Modify the start command for your server. Add the following "
 "arguments before the ``-jar`` argument"
 msgstr "（推荐）修改服务端的启动命令。在 ``-jar`` 参数之前添加下述参数"
 
-#: ../configuration.rst:265
+#: ../configuration.rst:270
 msgid ""
 "Insert the arguments you need into environment variable "
 "``JAVA_TOOL_OPTIONS``, in case you can't modify the server start command"
 msgstr "如果你无法修改服务端的启动命令，你可以将上述参数插入环境变量 ``JAVA_TOOL_OPTIONS``"
 
-#: ../configuration.rst:271
+#: ../configuration.rst:276
 msgid ""
 "Then, the Minecraft server should run using UTF-8 as the charset for its "
 "standard IO streams, and MCDR should be able communicate with the server "
 "perfectly"
 msgstr "然后，Minecraft 服务端在运行时就会使用 UTF-8 作为其标准 IO 流的字符集，此时 MCDR 将能完美地与服务端通信"
 
-#: ../configuration.rst:274
+#: ../configuration.rst:279
 msgid ""
 "Of course, if you're sure that your operating system uses UTF-8 as the "
 "default character set, then there's no need for any configuration. You "
@@ -466,7 +479,7 @@ msgstr ""
 "当然，如果你确定你的操作系统使用的默认字符集是 UTF-8，那你什么都不需要做。你甚至可以将这两个 ``encoding``/ "
 "``decoding`` 选项留空来使用默认的系统字符集。"
 
-#: ../configuration.rst:277
+#: ../configuration.rst:282
 msgid ""
 "If you server has mixed encoding output, you can provide multiple "
 "decoding method by supplying a list of string as the value, In this case,"
@@ -475,42 +488,42 @@ msgstr ""
 "如果你的服务端有混合编码输出的情况，你可以提供一个字符串列表作为 ``decoding`` 选项的值，以提供所有可能的解码方式。此时，MCDR "
 "将会逐一尝试所有提供的解码方法，直到解码成功"
 
-#: ../configuration.rst:280
+#: ../configuration.rst:285
 msgid ""
 "Example scenario: In Windows, the shell outputs with OS-charset (let's "
 "say GBK), and the server outputs with UTF-8"
 msgstr "示例场景：Windows 中，shell 输出使用了系统编码（如 GBK），而服务端输出使用了 UTF-8"
 
-#: ../configuration.rst:281
+#: ../configuration.rst:286
 msgid "Example solution: ``decoding: ['utf8', 'gbk']``"
 msgstr "示例解决方案：``decoding: ['utf8', 'gbk']``"
 
-#: ../configuration.rst:283
+#: ../configuration.rst:288
 msgid "**encoding**"
 msgstr "**encoding**"
 
-#: ../configuration.rst:285 ../configuration.rst:465 ../configuration.rst:500
-#: ../configuration.rst:520 ../configuration.rst:562
+#: ../configuration.rst:290 ../configuration.rst:470 ../configuration.rst:505
+#: ../configuration.rst:525 ../configuration.rst:567
 msgid "Option type: ``Optional[str]``"
 msgstr "选项类型：``Optional[str]``"
 
-#: ../configuration.rst:286 ../configuration.rst:292
+#: ../configuration.rst:291 ../configuration.rst:297
 msgid "Default value: ``utf8``"
 msgstr "默认值：``utf8``"
 
-#: ../configuration.rst:287
+#: ../configuration.rst:292
 msgid "Examples: ``utf8``, ``gbk``"
 msgstr "例如：``utf8`` ， ``gbk``"
 
-#: ../configuration.rst:289
+#: ../configuration.rst:294
 msgid "**decoding**"
 msgstr "**decoding**"
 
-#: ../configuration.rst:291
+#: ../configuration.rst:296
 msgid "Option type: ``Optional[str]`` or ``List[str]``"
 msgstr "选项类型：``Optional[str]`` 或 ``List[str]``"
 
-#: ../configuration.rst:293
+#: ../configuration.rst:298
 msgid "Examples: ``utf8``, ``gbk``, ``['utf8', 'gbk']``"
 msgstr "例如：``utf8`` ， ``gbk``, ``['utf8', 'gbk']``"
 
@@ -518,17 +531,17 @@ msgstr "例如：``utf8`` ， ``gbk``, ``['utf8', 'gbk']``"
 msgid "Explanation of the above JVM properties"
 msgstr "上述 JVM 参数的解释"
 
-#: ../configuration.rst:297
+#: ../configuration.rst:302
 msgid ""
 "For Minecraft server, it has 2 common way to print stuffs to stdout / "
 "stderr:"
 msgstr "对于 Minecraft 服务端，存在两种场景的输出内容到 stdout / stderr 的方法："
 
-#: ../configuration.rst:299
+#: ../configuration.rst:304
 msgid "**(a) Log with log4j**"
 msgstr "**(a) 使用 log4j 打日志**"
 
-#: ../configuration.rst:301
+#: ../configuration.rst:306
 msgid ""
 "Vanilla Minecraft server uses the log4j library for logging. It "
 "configures log4j to use ``ConsoleAppender`` for logging messages to "
@@ -538,15 +551,15 @@ msgstr ""
 "原版 Minecraft 服务端使用 log4j 库进行日志记录。它的 log4j 配置中使用了 ``ConsoleAppender`` "
 "来将日志信息输出到 stdout，这最终会使用 ``Charset.defaultCharset()`` 来获取默认的编码字符集"
 
-#: ../configuration.rst:305
+#: ../configuration.rst:310
 msgid "UTF-8 solution for this case: ``-Dfile.encoding=UTF-8``"
 msgstr "这种情况下使用UTF-8的解决方案：``-Dfile.encoding=UTF-8``"
 
-#: ../configuration.rst:307
+#: ../configuration.rst:312
 msgid "**(b) Print with System.out or System.err**"
 msgstr "**(b) 直接使用 System.out 或 System.err 进行输出**"
 
-#: ../configuration.rst:309
+#: ../configuration.rst:314
 msgid ""
 "Sometimes Minecraft server might directly print stuffs into stdout / "
 "stderr. In this case, we need to ensure both of ``System.out`` and "
@@ -555,108 +568,108 @@ msgstr ""
 "有时 Minecraft 服务端可能会直接将信息打印到 stdout / stderr。在这种情况下，我们需要确保 System.out 和 "
 "System.err 都使用 UTF-8 字符集来编码输出"
 
-#: ../configuration.rst:312
+#: ../configuration.rst:317
 msgid "UTF-8 solution for this case:"
 msgstr "这种情况下使用UTF-8的解决方案："
 
-#: ../configuration.rst:317
+#: ../configuration.rst:322
 msgid "Java Version"
 msgstr "Java 版本"
 
-#: ../configuration.rst:318
+#: ../configuration.rst:323
 msgid "JVM args to ensure UTF-8"
 msgstr "用于确保使用了 UTF-8 的 JVM 参数"
 
-#: ../configuration.rst:319
+#: ../configuration.rst:324
 msgid "<= 1.17"
 msgstr "<= 1.17"
 
-#: ../configuration.rst:320
+#: ../configuration.rst:325
 msgid "``-Dfile.encoding=UTF-8``"
 msgstr "``-Dfile.encoding=UTF-8``"
 
-#: ../configuration.rst:321
+#: ../configuration.rst:326
 msgid "1.18"
 msgstr "1.18"
 
-#: ../configuration.rst:322
+#: ../configuration.rst:327
 msgid ""
 "``-Dsun.stdout.encoding=UTF-8 -Dsun.stderr.encoding=UTF-8`` (unspecified "
 "API)"
 msgstr "``-Dsun.stdout.encoding=UTF-8 -Dsun.stderr.encoding=UTF-8`` （非标准 API）"
 
-#: ../configuration.rst:323
+#: ../configuration.rst:328
 msgid ">= 1.19"
 msgstr ">= 1.19"
 
-#: ../configuration.rst:324
+#: ../configuration.rst:329
 msgid "``-Dstdout.encoding=UTF-8 -Dstderr.encoding=UTF-8``"
 msgstr "``-Dstdout.encoding=UTF-8 -Dstderr.encoding=UTF-8``"
 
-#: ../configuration.rst:326
+#: ../configuration.rst:331
 msgid "See also:"
 msgstr "另见："
 
-#: ../configuration.rst:328
+#: ../configuration.rst:333
 msgid "`JEP 400: UTF-8 by Default <https://openjdk.org/jeps/400>`__"
 msgstr "`JEP 400: UTF-8 by Default <https://openjdk.org/jeps/400>`__"
 
-#: ../configuration.rst:329
+#: ../configuration.rst:334
 msgid "https://bugs.openjdk.org/browse/JDK-8285492"
 msgstr "https://bugs.openjdk.org/browse/JDK-8285492"
 
-#: ../configuration.rst:332
+#: ../configuration.rst:337
 msgid "environment"
 msgstr "environment"
 
-#: ../configuration.rst:334
+#: ../configuration.rst:339
 msgid "Server process environment variable overrides"
 msgstr "服务端进程环境变量覆盖"
 
-#: ../configuration.rst:336
+#: ../configuration.rst:341
 msgid ""
 "This can be a dict with string keys and string values, or a list of "
 "strings in the ``\"KEY=VALUE\"`` format"
 msgstr "其值可以是一个键值对为字符串类型的 dict，或是一个以 ``\"KEY=VALUE\"`` 格式的字符串列表"
 
-#: ../configuration.rst:338
+#: ../configuration.rst:343
 msgid "Leaving it empty means no overrides"
 msgstr "留空代表不作额外覆盖"
 
-#: ../configuration.rst:340
+#: ../configuration.rst:345
 msgid "Option type: *empty* or ``List[str]`` or ``Dict[str, str]``"
 msgstr "选项类型：*空* 或 ``List[str]`` 或 ``Dict[str, str]``"
 
-#: ../configuration.rst:341 ../configuration.rst:466 ../configuration.rst:501
-#: ../configuration.rst:521 ../configuration.rst:563
+#: ../configuration.rst:346 ../configuration.rst:471 ../configuration.rst:506
+#: ../configuration.rst:526 ../configuration.rst:568
 msgid "Default value: *empty*"
 msgstr "默认值：*空*"
 
-#: ../configuration.rst:344
+#: ../configuration.rst:349
 msgid "environment_inherit"
 msgstr "environment_inherit"
 
-#: ../configuration.rst:346
+#: ../configuration.rst:351
 msgid ""
 "If set to true (default), the server process will inherit environment "
 "variables from the MCDR process"
 msgstr "如果设置为 true（默认值），服务端进程会继承 MCDR 进程的环境变量"
 
-#: ../configuration.rst:348 ../configuration.rst:372 ../configuration.rst:533
-#: ../configuration.rst:544 ../configuration.rst:580 ../configuration.rst:597
-#: ../configuration.rst:606 ../configuration.rst:729 ../configuration.rst:768
+#: ../configuration.rst:353 ../configuration.rst:377 ../configuration.rst:538
+#: ../configuration.rst:549 ../configuration.rst:585 ../configuration.rst:602
+#: ../configuration.rst:611 ../configuration.rst:734 ../configuration.rst:773
 msgid "Option type: :external:class:`bool`"
 msgstr "选项类型：:external:class:`bool`"
 
-#: ../configuration.rst:349 ../configuration.rst:534 ../configuration.rst:545
+#: ../configuration.rst:354 ../configuration.rst:539 ../configuration.rst:550
 msgid "Default value: ``true``"
 msgstr "默认值：``true``"
 
-#: ../configuration.rst:352
+#: ../configuration.rst:357
 msgid "rcon"
 msgstr "rcon"
 
-#: ../configuration.rst:354
+#: ../configuration.rst:359
 msgid ""
 "The setting for `rcon <https://wiki.vg/RCON>`__. If rcon is enabled, MCDR"
 " will start a rcon client to connect to the server after server rcon has "
@@ -665,150 +678,150 @@ msgstr ""
 "`rcon <https://wiki.vg/RCON>`__ 设置。若启用 rcon，则在 Minecraft rcon "
 "服务端启动后，MCDR将自动连接到 rcon 服务端。这样插件就可以通过 rcon 向服务端发送命令"
 
-#: ../configuration.rst:356
+#: ../configuration.rst:361
 msgid ""
 "To configure rcon to work with MCDR, search for these lines in your "
 "``server.properties`` of your Minecraft server:"
 msgstr "要配置 rcon 以便 MCDR 使用，请在 Minecraft 服务端的 ``server.properties`` 中找到以下几行："
 
-#: ../configuration.rst:364
+#: ../configuration.rst:369
 msgid "Make them the same value as the MCDR configurations."
 msgstr "确保它们与 MCDR 配置相同"
 
-#: ../configuration.rst:367
+#: ../configuration.rst:372
 msgid "rcon.enable"
 msgstr "rcon.enable"
 
-#: ../configuration.rst:369
+#: ../configuration.rst:374
 msgid "The switch of rcon"
 msgstr "rcon 开关"
 
-#: ../configuration.rst:373 ../configuration.rst:598 ../configuration.rst:607
+#: ../configuration.rst:378 ../configuration.rst:603 ../configuration.rst:612
 msgid "Default value: ``false``"
 msgstr "默认值：``false``"
 
-#: ../configuration.rst:376
+#: ../configuration.rst:381
 msgid "rcon.address"
 msgstr "rcon.address"
 
-#: ../configuration.rst:378
+#: ../configuration.rst:383
 msgid "The address of the rcon server"
 msgstr "用于 rcon 连接的地址"
 
-#: ../configuration.rst:382
+#: ../configuration.rst:387
 msgid "Default value: ``127.0.0.1``"
 msgstr "默认值：``127.0.0.1``"
 
-#: ../configuration.rst:385
+#: ../configuration.rst:390
 msgid "rcon.port"
 msgstr "rcon.port"
 
-#: ../configuration.rst:387
+#: ../configuration.rst:392
 msgid "The port of the rcon server"
 msgstr "用于 rcon 连接的端口"
 
-#: ../configuration.rst:390
+#: ../configuration.rst:395
 msgid "Option type: :external:class:`int`"
 msgstr "选项类型：:external:class:`int`"
 
-#: ../configuration.rst:391
+#: ../configuration.rst:396
 msgid "Default value: ``25575``"
 msgstr "默认值：``25575``"
 
-#: ../configuration.rst:394
+#: ../configuration.rst:399
 msgid "rcon.password"
 msgstr "rcon.password"
 
-#: ../configuration.rst:396
+#: ../configuration.rst:401
 msgid "The password to connect to the rcon server"
 msgstr "用于 rcon 连接的密码"
 
-#: ../configuration.rst:400
+#: ../configuration.rst:405
 msgid "Default value: ``password``"
 msgstr "默认值：``password``"
 
-#: ../configuration.rst:404
+#: ../configuration.rst:409
 msgid "Plugin configuration"
 msgstr "插件配置"
 
-#: ../configuration.rst:406
+#: ../configuration.rst:411
 msgid "MCDR plugin related configs"
 msgstr "MCDR 插件相关的配置项"
 
-#: ../configuration.rst:409
+#: ../configuration.rst:414
 msgid "plugin_directories"
 msgstr "plugin_directories"
 
-#: ../configuration.rst:411
+#: ../configuration.rst:416
 msgid "The list of directory path where MCDR will search for plugins to load"
 msgstr "MCDR 搜索将要加载插件的目录列表"
 
-#: ../configuration.rst:413
+#: ../configuration.rst:418
 msgid "Option type: ``List[str]``"
 msgstr "选项类型：``List[str]``"
 
-#: ../configuration.rst:414 ../configuration.rst:641 ../configuration.rst:691
-#: ../configuration.rst:715 ../configuration.rst:730 ../configuration.rst:747
-#: ../configuration.rst:769
+#: ../configuration.rst:419 ../configuration.rst:646 ../configuration.rst:696
+#: ../configuration.rst:720 ../configuration.rst:735 ../configuration.rst:752
+#: ../configuration.rst:774
 msgid "Default value:"
 msgstr "默认值："
 
-#: ../configuration.rst:422 ../configuration.rst:648 ../configuration.rst:698
+#: ../configuration.rst:427 ../configuration.rst:653 ../configuration.rst:703
 msgid "Example:"
 msgstr "例如："
 
-#: ../configuration.rst:432
+#: ../configuration.rst:437
 msgid "catalogue_meta_cache_ttl"
 msgstr "catalogue_meta_cache_ttl"
 
-#: ../configuration.rst:434
+#: ../configuration.rst:439
 msgid "The cache TTL of a fetched plugin catalogue meta"
 msgstr "拉取的插件仓库元信息的缓存有效期"
 
-#: ../configuration.rst:436
+#: ../configuration.rst:441
 msgid ""
 "MCDR will use the cached meta as the data source for catalogue plugin "
 "operations within the TTL"
 msgstr "MCDR 会在缓存的有效期内，使用缓存的元信息作为后续与插件仓库有关操作的数据源"
 
-#: ../configuration.rst:438 ../configuration.rst:446 ../configuration.rst:508
+#: ../configuration.rst:443 ../configuration.rst:451 ../configuration.rst:513
 msgid "Option type: :external:class:`float`"
 msgstr "选项类型：:external:class:`float`"
 
-#: ../configuration.rst:439
+#: ../configuration.rst:444
 msgid "Default value: ``1200`` (20 min)"
 msgstr "默认值：``1200`` （20 分钟）"
 
-#: ../configuration.rst:442
+#: ../configuration.rst:447
 msgid "catalogue_meta_fetch_timeout"
 msgstr "catalogue_meta_fetch_timeout"
 
-#: ../configuration.rst:444
+#: ../configuration.rst:449
 msgid "The timeout in seconds for a plugin catalogue meta fetch"
 msgstr "拉取插件仓库元信息的超时时间，单位：秒"
 
-#: ../configuration.rst:447 ../configuration.rst:509
+#: ../configuration.rst:452 ../configuration.rst:514
 msgid "Default value: ``15``"
 msgstr "默认值：``15``"
 
-#: ../configuration.rst:450
+#: ../configuration.rst:455
 msgid "catalogue_meta_url"
 msgstr "catalogue_meta_url"
 
-#: ../configuration.rst:452
+#: ../configuration.rst:457
 msgid ""
 "Override the URL pointing to the \"everything.json\" or "
 "\"everything_slim.json\" file, which is used to fetch the plugin "
 "catalogue meta"
 msgstr "重写用于拉取插件仓库元信息的，指向的 \"everything.json\" 或 \"everything_slim.json\" 文件的 URL"
 
-#: ../configuration.rst:455
+#: ../configuration.rst:460
 msgid ""
 "If it ends with \".gz\" (gzip) or \".xz\" (lzma), corresponding "
 "decompression operation will be applied"
 msgstr "若它以 \".gz\" (gzip) 或 \".xz\" (lzma) 结尾，则将自动应用对应的解压操作"
 
-#: ../configuration.rst:457
+#: ../configuration.rst:462
 msgid ""
 "If not provided, the url will be "
 "``https://api.mcdreforged.com/catalogue/everything_slim.json.xz``"
@@ -816,156 +829,156 @@ msgstr ""
 "若未指定，则将使用默认的 "
 "``\"https://api.mcdreforged.com/catalogue/everything_slim.json.xz\"``"
 
-#: ../configuration.rst:459
+#: ../configuration.rst:464
 msgid "Example value (using the original url from raw.githubusercontent.com):"
 msgstr "取值举例（使用 raw.githubusercontent.com 的原始 URL）："
 
-#: ../configuration.rst:469
+#: ../configuration.rst:474
 msgid "plugin_download_url"
 msgstr "plugin_download_url"
 
-#: ../configuration.rst:473
+#: ../configuration.rst:478
 msgid ""
 "A to-be-downloaded plugin file from the plugin catalogue is a valid "
 "GitHub release asset"
 msgstr "一个将被下载的插件文件是一个 GitHub release 的 asset"
 
-#: ../configuration.rst:475
+#: ../configuration.rst:480
 msgid ""
 "Plugin file download override. Should be a valid python "
 ":external:meth:`str.format` string"
 msgstr "重写插件文件的下载 URL。应该是一个合法的 :external:meth:`str.format` 字符串"
 
-#: ../configuration.rst:477
+#: ../configuration.rst:482
 msgid "Available variables:"
 msgstr "可用的变量"
 
-#: ../configuration.rst:479
+#: ../configuration.rst:484
 #, python-brace-format
 msgid "``{url}``: The original GitHub asset download url"
 msgstr "``{url}``：原始的 GitHub asset 下载链接"
 
-#: ../configuration.rst:480
+#: ../configuration.rst:485
 #, python-brace-format
 msgid "``{repos_owner}``: The name of the owner of the GitHub repository"
 msgstr "``{repos_owner}``：插件的 GitHub 仓库的所有者名"
 
-#: ../configuration.rst:481
+#: ../configuration.rst:486
 #, python-brace-format
 msgid "``{repos_name}``: The name of the GitHub repository"
 msgstr "``{repos_owner}``：插件的 GitHub 仓库的仓库名"
 
-#: ../configuration.rst:482
+#: ../configuration.rst:487
 #, python-brace-format
 msgid "``{tag}``: Name of the git tag associated with the release"
 msgstr "``{tag}``：与该 release 关联的 git tag 的名字"
 
-#: ../configuration.rst:483
+#: ../configuration.rst:488
 #, python-brace-format
 msgid "``{asset_name}``: Name of the asset file, i.e. name of the plugin file"
 msgstr "``{asset_name}``：asset 的名字，即要被下载的插件文件的文件名"
 
-#: ../configuration.rst:484
+#: ../configuration.rst:489
 #, python-brace-format
 msgid "``{asset_id}``: The GitHub asset ID"
 msgstr "``{asset_id}``：GitHub asset ID"
 
-#: ../configuration.rst:486
+#: ../configuration.rst:491
 msgid ""
 "As an example, to use `ghproxy <https://ghfast.top/>`__, you can set it "
 "to:"
 msgstr "作为一个例子，若要使用 `ghproxy <https://ghfast.top/>`__ 进行下载加速，你可以将其设为："
 
-#: ../configuration.rst:492
+#: ../configuration.rst:497
 msgid ""
 "Another example of a manual concatenation of the GitHub release asset "
 "default url. It's useless, but a good example to demonstrate how this "
 "work:"
 msgstr "另一个无用的，手动拼接出 GitHub release asset 默认 url 的例子。虽然没什么用，但是一个拿来演示使用方式的好例子："
 
-#: ../configuration.rst:498
+#: ../configuration.rst:503
 msgid ""
 "If not provided, the origin GitHub asset download url will be directly "
 "used"
 msgstr "若未指定，将直接使用原始的 GitHub 附件下载 URL"
 
-#: ../configuration.rst:504
+#: ../configuration.rst:509
 msgid "plugin_download_timeout"
 msgstr "plugin_download_timeout"
 
-#: ../configuration.rst:506
+#: ../configuration.rst:511
 msgid "The timeout in seconds for a plugin file download"
 msgstr "下载插件文件的超时时间，单位：秒"
 
-#: ../configuration.rst:512
+#: ../configuration.rst:517
 msgid "plugin_pip_install_extra_args"
 msgstr "plugin_pip_install_extra_args"
 
-#: ../configuration.rst:514
+#: ../configuration.rst:519
 msgid ""
 "Extra arguments passed to the pip subprocess for installing required "
 "python packages during plugin installation"
 msgstr "在插件安装过程中，安装插件依赖的 python 包时，传递给 pip 子进程的额外参数"
 
-#: ../configuration.rst:524
+#: ../configuration.rst:529
 msgid "Misc configuration"
 msgstr "杂项配置"
 
-#: ../configuration.rst:526
+#: ../configuration.rst:531
 msgid "Miscellaneous configs of MCDR"
 msgstr "MCDR 的杂项配置"
 
-#: ../configuration.rst:529
+#: ../configuration.rst:534
 msgid "check_update"
 msgstr "check_update"
 
-#: ../configuration.rst:531
+#: ../configuration.rst:536
 msgid "If set to true, MCDR will detect if there's a new version every 24h"
 msgstr "如果设置为 true，MCDR 将会每隔 24 小时执行一次更新检测"
 
-#: ../configuration.rst:537
+#: ../configuration.rst:542
 msgid "advanced_console"
 msgstr "advanced_console"
 
-#: ../configuration.rst:539
+#: ../configuration.rst:544
 msgid ""
 "Advance console switch powered by `prompt-toolkit "
 "<https://pypi.org/project/prompt-toolkit/>`__"
 msgstr "高级控制台的开关，基于 `prompt-toolkit <https://pypi.org/project/prompt-toolkit/>`__"
 
-#: ../configuration.rst:541
+#: ../configuration.rst:546
 msgid ""
 "Set it to false if you need to redirect the stdin/stdout of MCDR or just "
 "don't like it"
 msgstr "如果你需要重定向 MCDR 的标准输入/输出，或者仅仅是不喜欢这个高级控制台，把它设置为 false"
 
-#: ../configuration.rst:548
+#: ../configuration.rst:553
 msgid "http_proxy, https_proxy"
 msgstr "http_proxy, https_proxy"
 
-#: ../configuration.rst:550
+#: ../configuration.rst:555
 msgid "HTTP(s) proxy setting for all external HTTP requests in MCDR"
 msgstr "为 MCDR 所有对外的 HTTP 请求的代理设置"
 
-#: ../configuration.rst:552
+#: ../configuration.rst:557
 msgid ""
 "It's suggested to set value for http_proxy and https_proxy at the same "
 "time"
 msgstr "如果打算配置，建议同时配置 http_proxy 和 https_proxy 的值"
 
-#: ../configuration.rst:554
+#: ../configuration.rst:559
 msgid "Example values::"
 msgstr "取值举例::"
 
-#: ../configuration.rst:566
+#: ../configuration.rst:571
 msgid "telemetry"
 msgstr "telemetry"
 
-#: ../configuration.rst:568
+#: ../configuration.rst:573
 msgid "The telemetry switch"
 msgstr "遥测上报开关"
 
-#: ../configuration.rst:570
+#: ../configuration.rst:575
 msgid ""
 "MCDR collects anonymous telemetry data on some basic information about "
 "MCDR and the runtime environment, for the purpose of improving MCDR. The "
@@ -975,17 +988,17 @@ msgstr ""
 "MCDR 会收集一些匿名的遥测数据，包含 MCDR 及运行环境的一些基本信息，目的是为了改进 "
 "MCDR。收集的遥测数据不会包含任何个人信息，也不会用于销售或广告的目的"
 
-#: ../configuration.rst:573
+#: ../configuration.rst:578
 msgid ""
 "If you simply don't want MCDR to report any telemetry data, you can "
 "disable it by setting the option value to false"
 msgstr "如果你不希望 MCDR 报告任何遥测数据，你可以将此选项设置为 ``false`` 来关闭该功能"
 
-#: ../configuration.rst:577
+#: ../configuration.rst:582
 msgid ":doc:`/telemetry` document"
 msgstr ":doc:`/telemetry` 文档"
 
-#: ../configuration.rst:581
+#: ../configuration.rst:586
 msgid ""
 "Default value: ``true``. ``false`` if environment variable "
 "``MCDREFORGED_TELEMETRY_DISABLED`` is set to ``true``"
@@ -993,43 +1006,43 @@ msgstr ""
 "默认值：``true``。若环境变量 ``MCDREFORGED_TELEMETRY_DISABLED`` 被设为了 "
 "``true``，则默认值将为 ``false``"
 
-#: ../configuration.rst:585
+#: ../configuration.rst:590
 msgid "Advanced configuration"
 msgstr "进阶配置"
 
-#: ../configuration.rst:587
+#: ../configuration.rst:592
 msgid "Configuration options for advanced users"
 msgstr "为进阶用户提供的选项"
 
-#: ../configuration.rst:590
+#: ../configuration.rst:595
 msgid "disable_console_thread"
 msgstr "disable_console_thread"
 
-#: ../configuration.rst:592
+#: ../configuration.rst:597
 msgid ""
 "When set to true, MCDR will not start the console thread for handling "
 "console command input"
 msgstr "设置为 true 时，MCDR 将不会启动控制台线程来处理控制台命令输入"
 
-#: ../configuration.rst:594
+#: ../configuration.rst:599
 msgid "Don't change it to true unless you know what you are doing"
 msgstr "请保持默认值，除非你清楚地知道这是什么"
 
-#: ../configuration.rst:601
+#: ../configuration.rst:606
 msgid "disable_console_color"
 msgstr "disable_console_color"
 
-#: ../configuration.rst:603
+#: ../configuration.rst:608
 msgid ""
 "When set to true, MCDR will removed all console font formatter codes in "
 "before any message gets printed onto the console"
 msgstr "设置为 true 时，MCDR 将在所有消息打印到控制台之前删除所有控制台字体格式化程序代码"
 
-#: ../configuration.rst:610
+#: ../configuration.rst:615
 msgid "custom_handlers"
 msgstr "custom_handlers"
 
-#: ../configuration.rst:612
+#: ../configuration.rst:617
 msgid ""
 "A list of custom :doc:`server handlers </customize/handler>`. Then you "
 "can use the name of your handler in the :ref:`configuration:handler` "
@@ -1038,23 +1051,23 @@ msgstr ""
 "自定义 :doc:`服务端处理器 </customize/handler>` 的列表。这样你就可以在上方的 "
 ":ref:`configuration:handler` 选项中填写你的处理器名称来使用它"
 
-#: ../configuration.rst:615
+#: ../configuration.rst:620
 msgid "Each entry of the list is one of the following forms:"
 msgstr "每一项可以是以下写法之一："
 
-#: ../configuration.rst:620
+#: ../configuration.rst:625
 msgid "Form"
 msgstr "写法"
 
-#: ../configuration.rst:621
+#: ../configuration.rst:626
 msgid "Description"
 msgstr "说明"
 
-#: ../configuration.rst:622
+#: ../configuration.rst:627
 msgid "A string"
 msgstr "字符串"
 
-#: ../configuration.rst:623
+#: ../configuration.rst:628
 msgid ""
 "The class path of a Python server handler class, which needs to be a "
 "subclass of :class:`~mcdreforged.handler.server_handler.ServerHandler`. "
@@ -1062,29 +1075,28 @@ msgid ""
 ":meth:`~mcdreforged.handler.server_handler.ServerHandler.get_name` method"
 msgstr ""
 "Python 服务端处理器类的类路径，该类需为 "
-":class:`~mcdreforged.handler.server_handler.ServerHandler` "
-"的子类。处理器的名称由其 "
+":class:`~mcdreforged.handler.server_handler.ServerHandler` 的子类。处理器的名称由其 "
 ":meth:`~mcdreforged.handler.server_handler.ServerHandler.get_name` 方法定义"
 
-#: ../configuration.rst:625
+#: ../configuration.rst:630
 msgid "A dict with keys ``name``, ``extends``, ``overrides``"
 msgstr "包含键 ``name``、``extends``、``overrides`` 的 dict"
 
-#: ../configuration.rst:626
+#: ../configuration.rst:631
 msgid ""
 "Extend a built-in handler. ``extends`` is the name of a built-in handler "
 "except ``basic_handler``, and ``overrides`` contains the parts of the "
 ":class:`handler spec <mcdreforged.handler.handler_spec.HandlerSpec>` to "
 "change"
 msgstr ""
-"继承一个内置处理器。``extends`` 为内置处理器的名称（``basic_handler`` 除外），``overrides`` "
-"为 :class:`处理器定义 <mcdreforged.handler.handler_spec.HandlerSpec>` 中要修改的部分"
+"继承一个内置处理器。``extends`` 为内置处理器的名称（``basic_handler`` 除外），``overrides`` 为 "
+":class:`处理器定义 <mcdreforged.handler.handler_spec.HandlerSpec>` 中要修改的部分"
 
-#: ../configuration.rst:628
+#: ../configuration.rst:633
 msgid "A dict with keys ``name``, ``spec``"
 msgstr "包含键 ``name``、``spec`` 的 dict"
 
-#: ../configuration.rst:629
+#: ../configuration.rst:634
 msgid ""
 "Define a handler with a complete :class:`handler spec "
 "<mcdreforged.handler.handler_spec.HandlerSpec>`. ``spec`` is the handler "
@@ -1093,54 +1105,54 @@ msgstr ""
 "用一份完整的 :class:`处理器定义 <mcdreforged.handler.handler_spec.HandlerSpec>` "
 "定义处理器。``spec`` 中不写 ``name``"
 
-#: ../configuration.rst:630
+#: ../configuration.rst:635
 msgid "A dict with key ``file``"
 msgstr "包含键 ``file`` 的 dict"
 
-#: ../configuration.rst:631
+#: ../configuration.rst:636
 msgid ""
 "Load an ``extends`` or ``spec`` entry above from a YAML file. The file "
 "path is relative to the working directory of MCDR"
 msgstr "从 YAML 文件加载一项上述 ``extends`` 或 ``spec`` 写法的内容。文件路径相对于 MCDR 的工作目录"
 
-#: ../configuration.rst:633
+#: ../configuration.rst:638
 msgid ""
 "``name`` is the name of the handler. It cannot be the same as any "
 "existing handler"
 msgstr "``name`` 为处理器的名称，不能与任何已有的处理器重名"
 
-#: ../configuration.rst:635
+#: ../configuration.rst:640
 msgid ""
 "If a class path entry fails to load, MCDR logs the error and skips the "
 "entry. If a handler spec entry is invalid, the whole configuration is "
 "considered invalid"
 msgstr "类路径项加载失败时，MCDR 会记录错误并跳过该项。处理器定义有误时，整个配置都视为有误"
 
-#: ../configuration.rst:638
+#: ../configuration.rst:643
 msgid ""
 "See :ref:`customize/handler:Customize with Handler Spec` for more details"
 " about handler spec entries"
 msgstr "处理器定义的详细写法见 :ref:`customize/handler:Customize with Handler Spec`"
 
-#: ../configuration.rst:640
+#: ../configuration.rst:645
 msgid "Option type: ``Optional[List[str | dict]]``"
 msgstr "选项类型：``Optional[List[str | dict]]``"
 
-#: ../configuration.rst:677
+#: ../configuration.rst:682
 msgid ""
 "In the first entry, the custom handler package path is "
 "``handlers.my_handler`` and the class name is ``MyHandler``"
 msgstr "第一项中，``handlers.my_handler`` 是包路径，``MyHandler`` 是类名"
 
-#: ../configuration.rst:679
+#: ../configuration.rst:684
 msgid "Added handler spec entries"
 msgstr "支持在列表中编写处理器定义"
 
-#: ../configuration.rst:683
+#: ../configuration.rst:688
 msgid "custom_info_reactors"
 msgstr "custom_info_reactors"
 
-#: ../configuration.rst:685
+#: ../configuration.rst:690
 msgid ""
 "A list of custom :doc:`/customize/reactor` classes to handle the info "
 "instance. The classes need to be subclasses of "
@@ -1150,27 +1162,27 @@ msgstr ""
 ":class:`~mcdreforged.info_reactor.abstract_info_reactor.AbstractInfoReactor`"
 " 的子类"
 
-#: ../configuration.rst:687
+#: ../configuration.rst:692
 msgid ""
 "All custom info reactors will be registered to the reactor list to "
 "process information from the server"
 msgstr "所有自定义 info 响应器都将注册到响应器列表中，以处理来自服务端的信息"
 
-#: ../configuration.rst:690
+#: ../configuration.rst:695
 msgid "Option type: ``Optional[List[str]]``"
 msgstr "选项类型：``Optional[List[str]]``"
 
-#: ../configuration.rst:705
+#: ../configuration.rst:710
 msgid ""
 "In this example the custom reactor package path is ``my.custom.reactor`` "
 "and the class name is ``MyInfoReactor``"
 msgstr "下面这个例子中，``my.custom.reactor`` 是包路径，``MyInfoReactor`` 是类名"
 
-#: ../configuration.rst:710
+#: ../configuration.rst:715
 msgid "watchdog_threshold"
 msgstr "watchdog_threshold"
 
-#: ../configuration.rst:712
+#: ../configuration.rst:717
 msgid ""
 "The required time interval in second for :doc:`/plugin_dev/watchdog` to "
 "consider the task executor thread is not responding. Set it to 0 to "
@@ -1179,15 +1191,15 @@ msgstr ""
 "使得 :doc:`/plugin_dev/watchdog` 认为任务执行者 (task executor) "
 "线程已经未响应所需的时间间隔。将其设为 0 以禁用 :doc:`/plugin_dev/watchdog`"
 
-#: ../configuration.rst:714
+#: ../configuration.rst:719
 msgid "Option type: :external:class:`int` or :external:class:`float`"
 msgstr "选项类型：:external:class:`int` 或 :external:class:`float`"
 
-#: ../configuration.rst:722
+#: ../configuration.rst:727
 msgid "handler_detection"
 msgstr "handler_detection"
 
-#: ../configuration.rst:724
+#: ../configuration.rst:729
 msgid ""
 "By default, MCDR will start a handler detection on MCDR startup for a "
 "while, to detect possible configuration mistake of the "
@@ -1196,35 +1208,35 @@ msgstr ""
 "在默认情况下，MCDR 会在启动时弃用服务端处理器正确性检测，并运行一段时间，用于检测可能出现的 :ref:`服务端处理器 "
 "<configuration:handler>` 配置错误"
 
-#: ../configuration.rst:727
+#: ../configuration.rst:732
 msgid ""
 "Set it to false to disable the handler detection for a few less "
 "performance loss after MCDR startup, mostly for profiling MCDR"
 msgstr "将其设为 false 以禁用服务端处理器检测逻辑，以减少部分 MCDR 开始运行时的性能损耗。这主要在性能分析 MCDR 时使用"
 
-#: ../configuration.rst:737
+#: ../configuration.rst:742
 msgid "Debug configuration"
 msgstr "调试配置"
 
-#: ../configuration.rst:739
+#: ../configuration.rst:744
 msgid "Configurations for debugging MCDR"
 msgstr "用于调试 MCDR 的配置"
 
-#: ../configuration.rst:742
+#: ../configuration.rst:747
 msgid "debug"
 msgstr "debug"
 
-#: ../configuration.rst:744
+#: ../configuration.rst:749
 msgid ""
 "Debug logging switches. Set ``all`` to true to enable all debug logging, "
 "or set the specific option to enable specific debug logging"
 msgstr "调试日志模式开关。将 ``all`` 设置为 ``true`` 以启用所有的调试输出。也可以打开部分选项，以启用某些调试输出"
 
-#: ../configuration.rst:763
+#: ../configuration.rst:768
 msgid "write_server_output_to_log_file"
 msgstr "write_server_output_to_log_file"
 
-#: ../configuration.rst:765
+#: ../configuration.rst:770
 msgid ""
 "When enabled, server outputs will be logged to both the console and the "
 "MCDR log file (``MCDR.log``), which might be useful for debugging MCDR"

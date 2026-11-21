@@ -3,14 +3,14 @@ msgid ""
 msgstr ""
 "Project-Id-Version: MCDReforged \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2024-06-29 20:42+0800\n"
+"POT-Creation-Date: 2026-11-21 19:07+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.15.0\n"
+"Generated-By: Babel 2.17.0\n"
 
 #: ../cli/pack.rst:3
 msgid "CLI Subcommand - pack"
@@ -45,8 +45,7 @@ msgid ""
 "File ``requirements.txt``, if it exists. If your plugin relies on third-"
 "party Python packages, it is recommended to create this file and declare "
 "these Python packages as dependencies within it"
-msgstr ""
-"文件 ``requirements.txt``，如果它存在。若你的插件依赖第三方 Python 包，则建议创建此文件，并在其中声明相关的包依赖"
+msgstr "文件 ``requirements.txt``，如果它存在。若你的插件依赖第三方 Python 包，则建议创建此文件，并在其中声明相关的包依赖"
 
 #: ../cli/pack.rst:16
 msgid ""
@@ -113,6 +112,7 @@ msgid "If it's still not specific, A default name format will be used"
 msgstr "如果该项的值仍未给出，将会使用默认的命名格式"
 
 #: ../cli/pack.rst:60
+#, python-brace-format
 msgid ""
 "You can use formatter in your name string. String like ``{arg_name}`` in "
 "name will be replaced automatically. Use ``{{`` or ``}}`` for single "
@@ -140,10 +140,12 @@ msgid "``MyCustomPlugin-release`` -> ``MyCustomPlugin-release``"
 msgstr "``MyCustomPlugin-release`` -> ``MyCustomPlugin-release``"
 
 #: ../cli/pack.rst:68
+#, python-brace-format
 msgid "``MyCustomPlugin-v{version}`` -> ``MyCustomPlugin-v1.2.3``"
 msgstr "``MyCustomPlugin-v{version}`` -> ``MyCustomPlugin-v1.2.3``"
 
 #: ../cli/pack.rst:69
+#, python-brace-format
 msgid "``{id}_{version}`` -> ``my_plugin_1.2.3``"
 msgstr "``{id}_{version}`` -> ``my_plugin_1.2.3``"
 
@@ -206,9 +208,9 @@ msgstr ""
 
 #: ../cli/pack.rst:90
 msgid ""
-"Notes: The root directory when calculating related path is the current "
-"working directory, not the :ref:`cli/pack:input` directory"
-msgstr "注意：用于计算相对路径时的根目录是当前的工作路径，而非 :ref:`cli/pack:input` 中的路径"
+"Notes: The root directory when calculating relative paths is the "
+":ref:`cli/pack:input` directory, not the current working directory"
+msgstr "注意：用于计算相对路径时的根目录是 :ref:`cli/pack:input` 目录，而非当前的工作路径"
 
 #: ../cli/pack.rst:92
 msgid "Default: empty list"
@@ -238,8 +240,8 @@ msgstr ""
 #: ../cli/pack.rst:109
 msgid ""
 "Default: ``\".gitignore\"``, which means that it will automatically read "
-"the .gitignore file in the current working directory"
-msgstr "默认值：``\".gitignore\"``，这意味着它将会自动读取当前工作路径下的 .gitignore 文件"
+"the .gitignore file in the :ref:`cli/pack:input` directory"
+msgstr "默认值：``\".gitignore\"``，这意味着它将会自动读取 :ref:`cli/pack:input` 目录下的 .gitignore 文件"
 
 #: ../cli/pack.rst:111
 msgid ""

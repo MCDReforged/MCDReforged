@@ -11,7 +11,7 @@ Prepare the working environment of MCDR
 Create commonly used folders and generate default configuration and permission files, including:
 
 * logs/
-* configs/
+* config/
 * plugins/
 * server/
 * config.yml (can be altered by argument)
