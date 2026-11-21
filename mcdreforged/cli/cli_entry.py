@@ -62,7 +62,7 @@ def cli_main():
 		show_version(quiet=args.quiet)
 		return
 
-	elif args.command == 'gendefault':
+	elif args.command in ['gen-default', 'gendefault']:
 		generate_default_stuffs(
 			config_file_path=args.config,
 			permission_file_path=args.permission,
