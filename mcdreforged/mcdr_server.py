@@ -36,7 +36,7 @@ from mcdreforged.plugin.plugin_event import MCDRPluginEvents
 from mcdreforged.plugin.plugin_manager import PluginManager
 from mcdreforged.plugin.si.server_interface import ServerInterface
 from mcdreforged.preference.preference_manager import PreferenceManager
-from mcdreforged.process.server_process_manager import ServerProcessManager
+from mcdreforged.process.server_process_manager import ServerProcessManager, ProcessNotRunning
 from mcdreforged.translation.language_fallback_handler import LanguageFallbackHandler
 from mcdreforged.translation.translation_manager import TranslationManager
 from mcdreforged.translation.translator import Translator
@@ -543,10 +543,14 @@ class MCDReforgedServer:
 		else:
 			raise TypeError('should be a str, found {}'.format(type(text)))
 		if self.is_server_running():
-			self.process_manager.write(encoded_text)
-		else:
-			self.logger.warning(self.__tr('send.send_when_stopped'))
-			self.logger.warning(self.__tr('send.send_when_stopped.text', repr(text) if len(text) <= 32 else repr(text[:32]) + '...'))
+			try:
+				self.process_manager.write(encoded_text)
+				return
+			except (ConnectionResetError, BrokenPipeError, ProcessNotRunning):
+				# The server might have closed its stdin between the state check and the write
+				pass
+		self.logger.warning(self.__tr('send.send_when_stopped'))
+		self.logger.warning(self.__tr('send.send_when_stopped.text', repr(text) if len(text) <= 32 else repr(text[:32]) + '...'))
 
 	def __receive(self) -> _ParsedServerOutput:
 		"""
