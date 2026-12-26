@@ -25,6 +25,7 @@ mcdreforged:
       send_when_stopped:
         .: Server has been terminated, cannot send command to its stdin
         text: 'Command being sent: {0}'
+      send_fail: "Fail to send command to server's stdin: {0}"
     receive:
       decode_fail: 'Fail to decode text {0}: {1}'
     on_mcdr_start:

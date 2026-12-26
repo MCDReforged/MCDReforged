@@ -25,6 +25,7 @@ mcdreforged:
       send_when_stopped:
         .: 伺服端已關閉，不能向其標準輸入流輸入命令
         text: '被輸入的命令: {0}'
+      send_fail: '向伺服端標準輸入流輸入命令失敗: {0}'
     receive:
       decode_fail: '解析文本 {0} 出錯: {1}'
     on_mcdr_start:

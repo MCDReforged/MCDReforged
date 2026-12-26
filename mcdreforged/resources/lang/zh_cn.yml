@@ -25,6 +25,7 @@ mcdreforged:
       send_when_stopped:
         .: 服务端已关闭，不能向其标准输入流输入命令
         text: '被输入的命令: {0}'
+      send_fail: '向服务端标准输入流输入命令失败: {0}'
     receive:
       decode_fail: '解析文本 {0} 出错: {1}'
     on_mcdr_start:

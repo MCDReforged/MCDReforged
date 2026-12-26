@@ -236,7 +236,14 @@ class ServerProcessManager:
 		if (cp := self.__current_process) is None:
 			raise ProcessNotRunning('process not running')
 		if cp.is_proc_alive_and_loop_available():
-			asyncio.run_coroutine_threadsafe(do_write(), cp.loop).result()
+			try:
+				asyncio.run_coroutine_threadsafe(do_write(), cp.loop).result()
+			except RuntimeError as e:
+				if cp.loop.is_closed():
+					raise ProcessNotRunning('process loop is closed') from e
+				raise
+		else:
+			raise ProcessNotRunning('process not running')
 
 	def get_wait_future(self) -> cf.Future[int]:
 		async def do_wait() -> int:
