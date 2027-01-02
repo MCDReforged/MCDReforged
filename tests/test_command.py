@@ -620,6 +620,19 @@ class CommandToolsTestCase(CommandTestCase):
 		self.check_hit(False)
 		self.run_command_and_check_hit(self.cast(Literal, nodes[0]), 'r b 123 test', True)
 
+	def test_2_node_definition_precondition(self):
+		builder = SimpleCommandBuilder()
+		builder.command('p a', self.callback_hit)
+		builder.command('p <arg>', lambda src, ctx: self.set_result(ctx['arg']))
+		builder.arg('arg', Text)
+		builder.literal('a').precondition(lambda: False)
+
+		nodes = builder.build()
+		self.assertEqual(1, len(nodes))
+		root = self.cast(Literal, nodes[0])
+		self.run_command_and_check_result(root, 'p a', 'a')
+		self.check_hit(False)
+
 
 if __name__ == '__main__':
 	unittest.main()

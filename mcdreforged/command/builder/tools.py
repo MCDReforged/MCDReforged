@@ -146,9 +146,9 @@ class _NodeDefinitionImpl(NodeDefinition[NodeType]):
 
 	@override
 	def precondition(self, precondition: PRECONDITION_CALLBACK) -> Self:
-		def post_processor_requires(node: NodeType):
-			node.requires(precondition)
-		return self.post_process(post_processor_requires)
+		def post_processor_precondition(node: NodeType):
+			node.precondition(precondition)
+		return self.post_process(post_processor_precondition)
 
 	@override
 	def suggests(self, suggestion: SUGGESTS_CALLBACK) -> Self:
