@@ -109,6 +109,7 @@ mcdreforged:
     unknown_argument: Unknown argument
     unknown_root_argument: Unknown root argument
     requirement_not_met: Requirement not met
+    permission_denied: Permission denied
     literal_not_match: Literal is not match
     number_out_of_range: Number {0} out of range [{1}, {2}]
     invalid_number: Invalid number

@@ -620,6 +620,70 @@ class CommandToolsTestCase(CommandTestCase):
 		self.check_hit(False)
 		self.run_command_and_check_hit(self.cast(Literal, nodes[0]), 'r b 123 test', True)
 
+	def test_2_requires_permission(self):
+		from mcdreforged.translation.translation_text import RTextMCDRTranslation
+
+		class _PermSource(_TestCommandSource):
+			def __init__(self, level: int):
+				self._level = level
+
+			@override
+			def get_permission_level(self) -> int:
+				return self._level
+
+		def run_with_source(executor: Literal, source: CommandSource, command: str):
+			self.has_hit = False
+			executions = executor._entry_execute(source, command)
+			for execution in executions:
+				execution.scheduled_callback.invoke(DirectCallbackInvoker())
+
+		root = Literal('perm').requires_permission(2).runs(self.callback_hit)
+		run_with_source(root, _PermSource(2), 'perm')
+		self.check_hit(True)
+		with self.assertRaises(RequirementNotMet) as cm:
+			run_with_source(root, _PermSource(1), 'perm')
+		self.assertIsInstance(cm.exception.get_reason(), RTextMCDRTranslation)
+		self.assertEqual(cm.exception.get_reason().translation_key, 'mcdreforged.command_exception.permission_denied')
+
+		root_gt = Literal('perm_gt').requires_permission_higher_than(2).runs(self.callback_hit)
+		with self.assertRaises(RequirementNotMet):
+			run_with_source(root_gt, _PermSource(2), 'perm_gt')
+		run_with_source(root_gt, _PermSource(3), 'perm_gt')
+		self.check_hit(True)
+
+		root_custom = Literal('perm_custom').requires_permission(3, lambda: 'no access').runs(self.callback_hit)
+		with self.assertRaises(RequirementNotMet) as cm_custom:
+			run_with_source(root_custom, _PermSource(1), 'perm_custom')
+		self.assertEqual(cm_custom.exception.get_reason(), 'no access')
+
+		chain_first = Literal('chain1').requires_permission(3).requires(lambda: False, lambda: 'custom').runs(self.callback_hit)
+		with self.assertRaises(RequirementNotMet) as cm_first:
+			run_with_source(chain_first, _PermSource(1), 'chain1')
+		self.assertIsInstance(cm_first.exception.get_reason(), RTextMCDRTranslation)
+
+		chain_second = Literal('chain2').requires(lambda: False, lambda: 'custom').requires_permission(3).runs(self.callback_hit)
+		with self.assertRaises(RequirementNotMet) as cm_second:
+			run_with_source(chain_second, _PermSource(1), 'chain2')
+		self.assertEqual(cm_second.exception.get_reason(), 'custom')
+
+		builder = SimpleCommandBuilder()
+		builder.command('bperm', self.callback_hit)
+		builder.literal('bperm').requires_permission(2)
+		built = self.cast(Literal, builder.build()[0])
+		with self.assertRaises(RequirementNotMet):
+			run_with_source(built, _PermSource(1), 'bperm')
+		run_with_source(built, _PermSource(2), 'bperm')
+		self.check_hit(True)
+
+		builder_gt = SimpleCommandBuilder()
+		builder_gt.command('bperm_gt', self.callback_hit)
+		builder_gt.literal('bperm_gt').requires_permission_higher_than(2)
+		built_gt = self.cast(Literal, builder_gt.build()[0])
+		with self.assertRaises(RequirementNotMet):
+			run_with_source(built_gt, _PermSource(2), 'bperm_gt')
+		run_with_source(built_gt, _PermSource(3), 'bperm_gt')
+		self.check_hit(True)
+
 
 if __name__ == '__main__':
 	unittest.main()

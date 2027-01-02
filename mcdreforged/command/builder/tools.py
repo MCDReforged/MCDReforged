@@ -95,6 +95,18 @@ class NodeDefinition(Generic[NodeType], ABC):
 		"""
 		raise NotImplementedError()
 
+	def requires_permission(self, level: int, failure_message_getter: Optional[FAIL_MSG_CALLBACK] = None) -> Self:
+		"""
+		See :meth:`AbstractNode.requires_permission() <mcdreforged.command.builder.nodes.basic.AbstractNode.requires_permission>`
+		"""
+		raise NotImplementedError()
+
+	def requires_permission_higher_than(self, level: int, failure_message_getter: Optional[FAIL_MSG_CALLBACK] = None) -> Self:
+		"""
+		See :meth:`AbstractNode.requires_permission_higher_than() <mcdreforged.command.builder.nodes.basic.AbstractNode.requires_permission_higher_than>`
+		"""
+		raise NotImplementedError()
+
 	def precondition(self, precondition: PRECONDITION_CALLBACK) -> Self:
 		"""
 		See :meth:`AbstractNode.precondition() <mcdreforged.command.builder.nodes.basic.AbstractNode.precondition>`
@@ -143,6 +155,18 @@ class _NodeDefinitionImpl(NodeDefinition[NodeType]):
 		def post_processor_requires(node: NodeType):
 			node.requires(requirement, failure_message_getter)
 		return self.post_process(post_processor_requires)
+
+	@override
+	def requires_permission(self, level: int, failure_message_getter: Optional[FAIL_MSG_CALLBACK] = None) -> Self:
+		def post_processor_requires_permission(node: NodeType):
+			node.requires_permission(level, failure_message_getter)
+		return self.post_process(post_processor_requires_permission)
+
+	@override
+	def requires_permission_higher_than(self, level: int, failure_message_getter: Optional[FAIL_MSG_CALLBACK] = None) -> Self:
+		def post_processor_requires_permission_higher_than(node: NodeType):
+			node.requires_permission_higher_than(level, failure_message_getter)
+		return self.post_process(post_processor_requires_permission_higher_than)
 
 	@override
 	def precondition(self, precondition: PRECONDITION_CALLBACK) -> Self:

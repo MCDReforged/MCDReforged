@@ -109,6 +109,7 @@ mcdreforged:
     unknown_argument: 未知参数
     unknown_root_argument: 未知根节点参数
     requirement_not_met: 约束未满足
+    permission_denied: 权限不足
     literal_not_match: 字面不匹配
     number_out_of_range: 数字 {0} 超出范围 [{1}, {2}]
     invalid_number: 无效的数字

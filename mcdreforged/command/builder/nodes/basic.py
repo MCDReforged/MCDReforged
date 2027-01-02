@@ -12,6 +12,7 @@ from mcdreforged.command.builder.exception import LiteralNotMatch, UnknownComman
 	UnknownRootArgument, RequirementNotMet, IllegalNodeOperation, \
 	CommandError
 from mcdreforged.command.command_source import CommandSource
+from mcdreforged.translation.translation_text import RTextMCDRTranslation
 from mcdreforged.utils import tree_printer, class_utils, collection_utils
 from mcdreforged.utils.types.message import MessageText
 
@@ -183,6 +184,28 @@ class AbstractNode(ABC):
 		class_utils.check_type(failure_message_getter, (Callable, None))  # type: ignore  # see also: python/mypy#14928
 		self._requirements.append(_Requirement(requirement, failure_message_getter))
 		return self
+
+	def requires_permission(self, level: int, failure_message_getter: Optional[FAIL_MSG_CALLBACK] = None) -> Self:
+		"""
+		A convenience wrapper around :meth:`requires` checking ``source.has_permission(level)``
+
+		When *failure_message_getter* is ``None``, a localized permission-denied message is used.
+		"""
+		class_utils.check_type(level, int)
+		if failure_message_getter is None:
+			failure_message_getter = lambda: RTextMCDRTranslation('mcdreforged.command_exception.permission_denied')
+		return self.requires(lambda src: src.has_permission(level), failure_message_getter)
+
+	def requires_permission_higher_than(self, level: int, failure_message_getter: Optional[FAIL_MSG_CALLBACK] = None) -> Self:
+		"""
+		A convenience wrapper around :meth:`requires` checking ``source.has_permission_higher_than(level)``
+
+		When *failure_message_getter* is ``None``, a localized permission-denied message is used.
+		"""
+		class_utils.check_type(level, int)
+		if failure_message_getter is None:
+			failure_message_getter = lambda: RTextMCDRTranslation('mcdreforged.command_exception.permission_denied')
+		return self.requires(lambda src: src.has_permission_higher_than(level), failure_message_getter)
 
 	def precondition(self, precondition: PRECONDITION_CALLBACK) -> Self:
 		"""
