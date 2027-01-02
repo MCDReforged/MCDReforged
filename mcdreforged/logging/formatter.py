@@ -3,6 +3,7 @@ from contextlib import contextmanager
 from threading import local
 from typing import List, Type
 
+from colorama import Style
 from colorlog import ColoredFormatter
 from typing_extensions import override
 
@@ -42,16 +43,25 @@ class MCColorFormatControl:
 
 	@classmethod
 	def modify_message_text(cls, text: str) -> str:
+		converted = False
 		if not cls.__is_mc_code_trans_disabled():
 			# minecraft code -> console code
 			if '§' in text:
 				for item in cls.MC_CODE_ITEMS:
 					if item.mc_code in text:
-						text = text.replace(item.mc_code, item.console_code)
+						console_code = item.console_code
+						if isinstance(item, RColor) and item != RColor.reset and console_code:
+							# Match Minecraft behavior: a color code resets prior attributes (e.g. Style.DIM from §7/§8).
+							console_code = Style.RESET_ALL + console_code
+						text = text.replace(item.mc_code, console_code)
+						if console_code:
+							converted = True
 				# clean the rest of minecraft codes
 				text = string_utils.clean_minecraft_color_code(text)
 		if cls.console_color_disabled:
 			text = string_utils.clean_console_color_code(text)
+		elif converted and not text.endswith(Style.RESET_ALL):
+			text += Style.RESET_ALL
 		return text
 
 
@@ -59,7 +69,10 @@ class MCDReforgedFormatter(ColoredFormatter):
 	@override
 	def formatMessage(self, record: logging.LogRecord):
 		text = super().formatMessage(record)
-		return MCColorFormatControl.modify_message_text(text)
+		text = MCColorFormatControl.modify_message_text(text)
+		if not self._colorize():
+			text = string_utils.clean_console_color_code(text)
+		return text
 
 
 class NoColorFormatter(logging.Formatter):
