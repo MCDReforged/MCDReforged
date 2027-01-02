@@ -6,7 +6,7 @@ from typing import List, Type
 from colorlog import ColoredFormatter
 from typing_extensions import override
 
-from mcdreforged.minecraft.rtext.style import RItemClassic, RColor, RStyle
+from mcdreforged.minecraft.rtext.style import RItemClassic, RColor, RColorClassic, RStyle
 from mcdreforged.utils import string_utils
 
 
@@ -45,11 +45,19 @@ class MCColorFormatControl:
 		if not cls.__is_mc_code_trans_disabled():
 			# minecraft code -> console code
 			if '§' in text:
+				replaced = False
 				for item in cls.MC_CODE_ITEMS:
 					if item.mc_code in text:
-						text = text.replace(item.mc_code, item.console_code)
+						code = item.console_code
+						if isinstance(item, RColorClassic) and item != RColor.reset:
+							code = RColor.reset.console_code + code
+						text = text.replace(item.mc_code, code)
+						if code and code != RColor.reset.console_code:
+							replaced = True
 				# clean the rest of minecraft codes
 				text = string_utils.clean_minecraft_color_code(text)
+				if replaced and not text.endswith(RColor.reset.console_code):
+					text += RColor.reset.console_code
 		if cls.console_color_disabled:
 			text = string_utils.clean_console_color_code(text)
 		return text
