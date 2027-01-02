@@ -35,6 +35,22 @@ class MyTestCase(unittest.TestCase):
 		self.assertTrue(_does_mc_version_has_execute_command('1.21.1 Release Candidate 1'))
 		self.assertTrue(_does_mc_version_has_execute_command('1.21 release candidate 1'))
 
+	def test_format_message_escapes_section_sign(self):
+		import json
+
+		from mcdreforged.handler.impl.abstract_minecraft_handler import AbstractMinecraftHandler
+		from mcdreforged.info_reactor.server_information import ServerInformation
+		from mcdreforged.minecraft.rtext.text import RText
+
+		info_26 = ServerInformation()
+		info_26.version = '26.3'
+		for message in ('§7!!MCDR§r', RText('§7!!MCDR§r'), r'\§7test'):
+			with self.subTest(message=message):
+				formatted = AbstractMinecraftHandler.format_message(message, server_information=info_26)
+				self.assertNotIn('§', formatted)
+				self.assertIn(r'\u00a7', formatted)
+				self.assertEqual(json.loads(formatted), message if isinstance(message, str) else message.to_json_object())
+
 
 if __name__ == '__main__':
 	unittest.main()

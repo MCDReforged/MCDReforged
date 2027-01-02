@@ -113,10 +113,13 @@ class AbstractMinecraftHandler(AbstractServerHandler, ABC):
 		"""
 		if isinstance(message, RTextBase):
 			json_format = _get_rtext_json_format(server_information.version) if server_information else RTextJsonFormat.default()
-			return message.to_json_str(json_format=json_format)
+			text = message.to_json_str(json_format=json_format)
 		else:
 			# quote it
-			return json.dumps(str(message), ensure_ascii=False, separators=(',', ':'))
+			text = json.dumps(str(message), ensure_ascii=False, separators=(',', ':'))
+		# Paper 26.3+ rejects literal § (0xa7) on console stdin; escape it as ASCII \u00a7
+		# (accepted by both JSON text components and SNBT strings on 1.21.5+).
+		return text.replace('§', r'\u00a7')
 
 	@override
 	def get_send_message_command(self, target: str, message: MessageText, server_information: ServerInformation) -> Optional[str]:
